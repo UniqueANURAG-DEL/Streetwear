@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>F1 Streetwear — Responsive Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#">F1 Streetwear</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">☰</button>
+        <ul id="nav-list" class="nav-list">
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-text">
+        <h1>F1-Inspired Streetwear — Minimal & Fast</h1>
+        <p>Designs inspired by racing — built for everyday comfort and speed.</p>
+        <a class="btn" href="#projects">See Collection</a>
+      </div>
+      <div class="hero-image">
+        <img src="images/hero-800.jpg"
+             srcset="images/hero-480.jpg 480w, images/hero-800.jpg 800w, images/hero-1200.jpg 1200w"
+             sizes="(max-width: 600px) 90vw, (max-width: 1200px) 50vw, 600px"
+             alt="Black streetwear jacket on white background" loading="lazy" decoding="async">
+      </div>
+    </section>
+
+    <section id="projects" class="projects container">
+      <h2>Featured Pieces</h2>
+      <div class="projects-grid">
+        <article class="card"><img src="images/p1.jpg" alt="Track Jacket"><h3>Track Jacket</h3><p>Lightweight, breathable.</p></article>
+        <article class="card"><img src="images/p2.jpg" alt="Racing Tee"><h3>Racing Tee</h3><p>Soft cotton, bold stripes.</p></article>
+        <article class="card"><img src="images/p3.jpg" alt="Padded Hoodie"><h3>Padded Hoodie</h3><p>Insulated and sleek.</p></article>
+        <article class="card"><img src="images/p4.jpg" alt="Caps"><h3>Caps</h3><p>Adjustable, logo-embroidered.</p></article>
+      </div>
+    </section>
+
+    <section id="about" class="container about">
+      <h2>About the Brand</h2>
+      <p>We combine motorsport aesthetics with everyday wear — built to move.</p>
+    </section>
+
+    <section id="contact" class="container contact">
+      <h2>Contact</h2>
+      <form class="contact-form" action="#" method="post">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" required>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4"></textarea>
+        <button class="btn" type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p> <span id="year"></span> F1 Streetwear — Built with speed.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function(){
+      document.getElementById('year').textContent = new Date().getFullYear();
+      var toggle = document.querySelector('.nav-toggle');
+      var navList = document.getElementById('nav-list');
+      toggle.addEventListener('click', function(){
+        var expanded = this.getAttribute('aria-expanded') === 'true' || false;
+        this.setAttribute('aria-expanded', !expanded);
+        navList.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>
